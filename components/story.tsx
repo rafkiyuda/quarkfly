@@ -1,7 +1,11 @@
+"use client";
+
 import { site } from "@/lib/site";
+import { useT } from "@/lib/i18n";
 import { Label, Reveal } from "./ui";
 
 export function Story() {
+  const t = useT().story;
   return (
     <section className="relative overflow-hidden bg-brand text-white dark:bg-[#0c2a7a]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -14,17 +18,16 @@ export function Story() {
       <div className="container-x relative grid gap-12 py-24 md:py-36 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <Reveal>
-            <Label tone="light">Why the name</Label>
-            <p className="display text-[clamp(34px,5.2vw,76px)] !leading-[1.02]">
-              A quark is the smallest building block of matter. To fly is to go as far as you want.
+            <Label tone="light">{t.label}</Label>
+            <p className="display text-[clamp(34px,5.2vw,76px)] !leading-[1.02] zh:!leading-[1.22]">
+              {t.title}
             </p>
           </Reveal>
         </div>
         <div className="flex flex-col justify-end lg:col-span-4">
           <Reveal delay={0.1}>
             <p className="text-lg leading-relaxed text-white/80">
-              That is how we build software. Small, well-made pieces that hold together as your business grows,
-              with room to take it further than you planned.
+              {t.body}
             </p>
             <p className="mt-8 border-t border-white/20 pt-6 text-sm font-medium text-white/90">{site.tagline}</p>
           </Reveal>

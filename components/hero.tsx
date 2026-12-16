@@ -1,31 +1,34 @@
-import { capabilities } from "@/lib/site";
+"use client";
+
+import { useT } from "@/lib/i18n";
 import { ParticleBird } from "./particle-bird";
 import { Button, Reveal } from "./ui";
 
 export function Hero() {
+  const t = useT().hero;
+  const capabilities = t.capabilities;
   return (
     <section id="top" className="relative pt-[72px]">
       <div className="container-x grid items-center gap-6 pb-10 pt-10 md:pt-16 lg:grid-cols-12 lg:gap-0 lg:pb-16">
         <div className="lg:col-span-7">
           <Reveal>
             <h1 className="display text-balance text-[clamp(46px,6.4vw,96px)]">
-              Software built for the way your business works.
+              {t.title}
             </h1>
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-muted md:text-xl">
-              Custom web, mobile and desktop software, ERP systems, data platforms and AI automation. One
-              focused team, from the first conversation to launch day and beyond.
+              {t.body}
             </p>
           </Reveal>
           <Reveal delay={0.18}>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Button href="#contact">Start a project</Button>
+              <Button href="#contact">{t.primary}</Button>
               <Button href="#services" variant="outline">
-                Explore services
+                {t.secondary}
               </Button>
             </div>
-            <p className="mt-6 text-sm text-faint">Free consultation, written estimate before any work starts.</p>
+            <p className="mt-6 text-sm text-faint">{t.note}</p>
           </Reveal>
         </div>
         <div className="relative h-[380px] sm:h-[460px] lg:col-span-5 lg:h-[600px]">
@@ -36,7 +39,7 @@ export function Hero() {
 
       <div className="border-y hairline bg-card/60">
         <div className="container-x flex items-center gap-8 py-5">
-          <span className="hidden shrink-0 text-sm text-muted md:block">What we build</span>
+          <span className="hidden shrink-0 text-sm text-muted md:block">{t.marquee}</span>
           <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
             <div className="animate-marquee flex w-max gap-10">
               {[...capabilities, ...capabilities].map((c, i) => (

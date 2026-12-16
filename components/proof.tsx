@@ -1,3 +1,5 @@
+"use client";
+
 import {
   siDocker,
   siFirebase,
@@ -18,6 +20,7 @@ import {
   type SimpleIcon,
 } from "simple-icons";
 import { clients, stack, testimonials } from "@/lib/site";
+import { useT } from "@/lib/i18n";
 import { Reveal, SectionHead } from "./ui";
 
 const icons: Record<string, SimpleIcon> = {
@@ -40,12 +43,13 @@ const icons: Record<string, SimpleIcon> = {
 };
 
 export function Proof() {
+  const t = useT().tech;
   return (
     <section className="py-24 md:py-36">
       <div className="container-x">
         {clients.length > 0 && (
           <div className="mb-24">
-            <div className="mb-8 text-sm text-muted">Trusted by</div>
+            <div className="mb-8 text-sm text-muted">{t.trustedBy}</div>
             <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border hairline bg-ink/10 md:grid-cols-4">
               {clients.map((c) => (
                 <div key={c.name} className="grid h-28 place-items-center bg-card px-6 text-lg font-semibold text-ink/70">
@@ -77,9 +81,9 @@ export function Proof() {
 
         <SectionHead
           index="03"
-          label="Technology"
-          title="Proven tools, picked for your project."
-          intro="We choose the stack that suits your product and the team who will look after it, not the trend of the month."
+          label={t.label}
+          title={t.title}
+          intro={t.intro}
         />
 
         <Reveal>

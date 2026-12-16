@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
-import { steps } from "@/lib/site";
+import { useT } from "@/lib/i18n";
 import { Button, Reveal } from "./ui";
 
 const mocks = [Scope, Wireframes, Board, Checks, Launch];
@@ -21,12 +21,13 @@ export function Process() {
 }
 
 function Intro({ className = "" }: { className?: string }) {
+  const t = useT().process;
   return (
     <div className={className}>
-      <p className="mb-5 text-sm text-white/50">How a project runs</p>
-      <h2 className="display text-[clamp(36px,4.2vw,64px)]">You see the work at every step.</h2>
+      <p className="mb-5 text-sm text-white/50">{t.eyebrow}</p>
+      <h2 className="display text-[clamp(36px,4.2vw,64px)]">{t.title}</h2>
       <p className="mt-5 max-w-sm leading-relaxed text-white/60">
-        Five stages, and each one ends with something you can open, try and sign off before we move on.
+        {t.intro}
       </p>
     </div>
   );
@@ -35,6 +36,8 @@ function Intro({ className = "" }: { className?: string }) {
 // Desktop: the section pins while you scroll, and each stretch of scrolling
 // moves the story on to the next step. Clicking a step jumps there.
 function Desktop() {
+  const t = useT().process;
+  const steps = t.steps;
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -118,7 +121,7 @@ function Desktop() {
                     <Mock />
                   </div>
                   <div className="mt-5 flex items-center justify-between">
-                    <span className="text-sm text-white/45">You get</span>
+                    <span className="text-sm text-white/45">{t.youGet}</span>
                     <span className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#0b0d12]">
                       {steps[active].output}
                     </span>
@@ -127,9 +130,9 @@ function Desktop() {
               </AnimatePresence>
             </div>
             <div className="mt-6 flex items-center justify-between">
-              <span className="text-sm text-white/40">Keep scrolling to follow the project</span>
+              <span className="text-sm text-white/40">{t.keepScrolling}</span>
               <Button href="#contact" variant="light">
-                Book a free consultation
+                {t.cta}
               </Button>
             </div>
           </div>
@@ -141,6 +144,8 @@ function Desktop() {
 
 // Phones: the steps simply follow one another down the page.
 function Mobile() {
+  const t = useT().process;
+  const steps = t.steps;
   return (
     <div className="container-x relative py-24 lg:hidden">
       <Reveal>
@@ -161,7 +166,7 @@ function Mobile() {
                   <Mock />
                 </div>
                 <div className="mt-3 text-sm text-white/45">
-                  You get: <span className="text-white">{s.output}</span>
+                  {t.youGet}: <span className="text-white">{s.output}</span>
                 </div>
               </Reveal>
             </li>
@@ -170,7 +175,7 @@ function Mobile() {
       </ol>
       <div className="mt-14">
         <Button href="#contact" variant="light">
-          Book a free consultation
+          {t.cta}
         </Button>
       </div>
     </div>

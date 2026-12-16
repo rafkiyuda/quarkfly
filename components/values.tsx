@@ -1,24 +1,19 @@
-import { values } from "@/lib/site";
+"use client";
+
+import { useT } from "@/lib/i18n";
 import { Reveal, SectionHead } from "./ui";
 
-// TODO: confirm each row matches how Quarkfly works before launch.
-const rows = [
-  { topic: "Who you talk to", us: "The people designing and building your software", them: "An account manager who passes messages on" },
-  { topic: "How you see progress", us: "A working build you can open every sprint", them: "Status reports and a demo near the end" },
-  { topic: "What you pay for", us: "A written estimate broken down by feature", them: "A single figure that grows with change requests" },
-  { topic: "Who owns the code", us: "You do, with documentation handed over", them: "Often unclear, or locked to the vendor" },
-  { topic: "After launch", us: "Training, support and steady improvements", them: "A handover, then you are on your own" },
-];
-
 export function Values() {
+  const t = useT().why;
+  const { rows, values } = t;
   return (
     <section className="py-24 md:py-36">
       <div className="container-x">
         <SectionHead
           index="01"
-          label="Why Quarkfly"
-          title="A small team that works like part of yours."
-          intro="What changes when the people building your software are the people you talk to."
+          label={t.label}
+          title={t.title}
+          intro={t.intro}
         />
 
         <Reveal>
@@ -28,9 +23,9 @@ export function Values() {
               <div className="col-span-5 flex items-center gap-3 bg-ink px-8 py-5 font-medium text-paper dark:bg-brand dark:text-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/brand/bird.png" alt="" className="h-5 w-auto" />
-                With Quarkfly
+                {t.us}
               </div>
-              <div className="col-span-4 px-8 py-5 text-muted">Typical outsourcing</div>
+              <div className="col-span-4 px-8 py-5 text-muted">{t.them}</div>
             </div>
             {rows.map((r) => (
               <div key={r.topic} className="grid border-b hairline last:border-b-0 md:grid-cols-12">

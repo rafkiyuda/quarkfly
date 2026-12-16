@@ -2,11 +2,13 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { faqs } from "@/lib/site";
+import { useT } from "@/lib/i18n";
 import { Button, Reveal } from "./ui";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
+  const t = useT().faq;
+  const faqs = t.items;
   return (
     <section id="faq" className="py-24 md:py-32">
       <div className="container-x grid gap-12 border-t hairline pt-6 lg:grid-cols-12">
@@ -15,15 +17,15 @@ export function Faq() {
             <Reveal>
               <div className="flex gap-4 text-sm text-muted">
                 <span className="font-mono">04</span>
-                <span>FAQ</span>
+                <span>{t.label}</span>
               </div>
-              <h2 className="display mt-8 text-[clamp(34px,3.8vw,56px)]">Questions we hear often.</h2>
+              <h2 className="display mt-8 text-[clamp(34px,3.8vw,56px)]">{t.title}</h2>
               <div className="mt-10 hidden rounded-[24px] bg-night p-7 text-white lg:block dark:border dark:border-white/10 dark:bg-card">
-                <p className="text-lg font-medium">Something else on your mind?</p>
-                <p className="mt-2 leading-relaxed opacity-70">Ask us directly. The first conversation is free.</p>
+                <p className="text-lg font-medium">{t.asideTitle}</p>
+                <p className="mt-2 leading-relaxed opacity-70">{t.asideBody}</p>
                 <div className="mt-6">
                   <Button href="#contact" variant="brand">
-                    Ask a question
+                    {t.asideCta}
                   </Button>
                 </div>
               </div>
@@ -34,7 +36,7 @@ export function Faq() {
           {faqs.map((f, i) => {
             const on = open === i;
             return (
-              <div key={f.q} className="border-b hairline">
+              <div key={i} className="border-b hairline">
                 <button
                   type="button"
                   aria-expanded={on}

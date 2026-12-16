@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant zh (&:where(:lang(zh-CN), :lang(zh-CN) *));
 
 :root {
   --paper: #f3f2ee;
@@ -126,4 +127,17 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Chinese: Geist has no CJK glyphs, so fall back to the system's Chinese
+   font, and loosen the tight Latin letter-spacing used for headlines. */
+html:lang(zh-CN) body {
+  font-family: var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", ui-sans-serif, system-ui, sans-serif;
+}
+html:lang(zh-CN) .display {
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+html:lang(zh-CN) .tracking-tight {
+  letter-spacing: 0;
 }

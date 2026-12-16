@@ -2,15 +2,17 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { site } from "@/lib/site";
+import { en } from "@/lib/i18n/en";
+import { LangProvider } from "@/lib/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: `${site.name} | Custom software, ERP, data & AI`,
-  description: site.description,
+  description: en.description,
   icons: { icon: "/brand/bird.png" },
   openGraph: {
     title: site.name,
-    description: site.description,
+    description: en.description,
     type: "website",
   },
 };
@@ -31,7 +33,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <LangProvider>{children}</LangProvider>
+      </body>
     </html>
   );
 }

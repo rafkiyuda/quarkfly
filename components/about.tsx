@@ -2,24 +2,24 @@
 
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef, useState } from "react";
-import { mission, site, vision } from "@/lib/site";
+import { useT } from "@/lib/i18n";
 import { Reveal, SectionHead } from "./ui";
 
 export function About() {
+  const t = useT().about;
   return (
     <section id="about" className="bg-paper-2 py-24 md:py-36">
       <div className="container-x">
-        <SectionHead index="02" label="About us" title="Where we are headed." />
+        <SectionHead index="02" label={t.label} title={t.title} />
         <div className="mt-14 grid gap-10 md:grid-cols-12">
           <Reveal className="md:col-span-3">
             <p className="max-w-xs leading-relaxed text-muted">
-              {site.name} is a software house based in {site.location}, building software for businesses of
-              every size and industry.
+              {t.blurb}
             </p>
           </Reveal>
           <div className="md:col-span-9">
-            <div className="mb-5 text-sm font-medium text-brand dark:text-cyan">Our vision</div>
-            <Vision text={vision} />
+            <div className="mb-5 text-sm font-medium text-brand dark:text-cyan">{t.visionLabel}</div>
+            <Vision key={t.vision} text={t.vision} />
           </div>
         </div>
         <Mission />
@@ -34,7 +34,7 @@ function Vision({ text }: { text: string }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = text.split(" ");
   return (
-    <p ref={ref} className="display text-[clamp(28px,3.4vw,52px)] !leading-[1.1]">
+    <p ref={ref} className="display text-[clamp(28px,3.4vw,52px)] !leading-[1.1] zh:!leading-[1.3]">
       {words.map((w, i) =>
         reduce ? (
           <span key={i}>{w} </span>
@@ -58,6 +58,8 @@ function Word({ children, progress, range }: { children: string; progress: Motio
 }
 
 function Mission() {
+  const t = useT().about;
+  const mission = t.mission;
   const track = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(0);
 
@@ -80,19 +82,19 @@ function Mission() {
     <div className="mt-24">
       <div className="mb-8 flex items-end justify-between gap-6">
         <div>
-          <div className="mb-3 text-sm font-medium text-brand dark:text-cyan">Our mission</div>
-          <h3 className="text-[clamp(24px,2.4vw,34px)] font-semibold tracking-tight">Eight commitments behind every project.</h3>
+          <div className="mb-3 text-sm font-medium text-brand dark:text-cyan">{t.missionLabel}</div>
+          <h3 className="text-[clamp(24px,2.4vw,34px)] font-semibold tracking-tight">{t.missionTitle}</h3>
         </div>
         <div className="flex shrink-0 gap-2">
-          <NavBtn label="Previous" onClick={() => go(-1)} disabled={at <= 0.01} flip />
-          <NavBtn label="Next" onClick={() => go(1)} disabled={at >= 0.99} />
+          <NavBtn label={t.prev} onClick={() => go(-1)} disabled={at <= 0.01} flip />
+          <NavBtn label={t.next} onClick={() => go(1)} disabled={at >= 0.99} />
         </div>
       </div>
       <div
         ref={track}
         onScroll={onScroll}
         tabIndex={0}
-        aria-label="Our mission"
+        aria-label={t.missionLabel}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") go(1);
           if (e.key === "ArrowLeft") go(-1);

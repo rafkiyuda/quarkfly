@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
-import { nav } from "@/lib/site";
+import { sections } from "@/lib/site";
+import { useT } from "@/lib/i18n";
+import { LangSwitch } from "./lang-switch";
 import { Arrow } from "./ui";
 
 export function Logo({ tone = "ink" }: { tone?: "ink" | "white" }) {
@@ -28,6 +30,8 @@ export function Logo({ tone = "ink" }: { tone?: "ink" | "white" }) {
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const t = useT().nav;
+  const nav = sections.map((id) => ({ label: t[id], href: `#${id}` }));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -52,17 +56,18 @@ export function Nav() {
           ))}
         </nav>
         <div className="flex items-center gap-2.5">
+          <LangSwitch />
           <ThemeToggle />
           <a
             href="#contact"
             className="group hidden h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-brand hover:text-white sm:inline-flex"
           >
-            Start a project <Arrow className="transition-transform group-hover:translate-x-0.5" />
+            {t.start} <Arrow className="transition-transform group-hover:translate-x-0.5" />
           </a>
           <button
             type="button"
             className="grid size-10 place-items-center rounded-full border hairline md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t.closeMenu : t.openMenu}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
           >
@@ -75,7 +80,7 @@ export function Nav() {
       </div>
       {open && (
         <div className="container-x pb-6 md:hidden">
-          {[...nav, { label: "Contact", href: "#contact" }].map((n) => (
+          {[...nav, { label: t.contact, href: "#contact" }].map((n) => (
             <a
               key={n.href}
               href={n.href}

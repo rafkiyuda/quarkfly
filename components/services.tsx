@@ -1,4 +1,7 @@
-import { services, type Service } from "@/lib/site";
+"use client";
+
+import { useT } from "@/lib/i18n";
+import type { Service } from "@/lib/i18n/en";
 import { Label, Reveal } from "./ui";
 import { AiVisual, DataVisual, ErpVisual, InfraVisual, IotVisual, SoftwareVisual } from "./visuals";
 
@@ -21,18 +24,19 @@ const layout: Record<string, string> = {
 };
 
 export function Services() {
+  const t = useT().services;
+  const services = t.items;
   return (
     <section id="services" className="py-24 md:py-36">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
-            <Label>Services</Label>
-            <h2 className="display text-[clamp(38px,5.4vw,80px)]">One partner for the software your business needs.</h2>
+            <Label>{t.label}</Label>
+            <h2 className="display text-[clamp(38px,5.4vw,80px)]">{t.title}</h2>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9">
             <p className="text-lg leading-relaxed text-muted">
-              Most of our work is custom software. Around it, we build the systems, data and automation that make
-              it pay off.
+              {t.intro}
             </p>
           </Reveal>
         </div>
