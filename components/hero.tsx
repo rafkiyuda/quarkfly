@@ -8,12 +8,6 @@ export function Hero() {
       <div className="container-x grid items-center gap-6 pb-10 pt-10 md:pt-16 lg:grid-cols-12 lg:gap-0 lg:pb-16">
         <div className="lg:col-span-7">
           <Reveal>
-            <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border hairline bg-card px-3.5 py-1.5 text-sm text-muted">
-              <span className="size-1.5 animate-pulse-dot rounded-full bg-brand" />
-              Software house for growing businesses
-            </div>
-          </Reveal>
-          <Reveal delay={0.05}>
             <h1 className="display text-balance text-[clamp(46px,6.4vw,96px)]">
               Software built for the way your business works.
             </h1>

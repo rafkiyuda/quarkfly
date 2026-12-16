@@ -2,7 +2,7 @@ import { nav, services, site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="bg-ink pt-20 text-white">
+    <footer className="bg-night pt-20 text-white">
       <div className="container-x">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">

@@ -1,13 +1,51 @@
+import {
+  siDocker,
+  siFirebase,
+  siFlutter,
+  siGo,
+  siGooglecloud,
+  siKotlin,
+  siLaravel,
+  siMysql,
+  siNextdotjs,
+  siNodedotjs,
+  siPostgresql,
+  siPython,
+  siReact,
+  siSwift,
+  siTypescript,
+  siVuedotjs,
+  type SimpleIcon,
+} from "simple-icons";
 import { clients, stack, testimonials } from "@/lib/site";
-import { Label, Reveal } from "./ui";
+import { Reveal, SectionHead } from "./ui";
+
+const icons: Record<string, SimpleIcon> = {
+  React: siReact,
+  "Next.js": siNextdotjs,
+  TypeScript: siTypescript,
+  Vue: siVuedotjs,
+  Flutter: siFlutter,
+  Kotlin: siKotlin,
+  Swift: siSwift,
+  "Node.js": siNodedotjs,
+  Laravel: siLaravel,
+  Go: siGo,
+  Python: siPython,
+  PostgreSQL: siPostgresql,
+  MySQL: siMysql,
+  Docker: siDocker,
+  "Google Cloud": siGooglecloud,
+  Firebase: siFirebase,
+};
 
 export function Proof() {
   return (
-    <section className="py-24 md:py-32">
+    <section className="py-24 md:py-36">
       <div className="container-x">
         {clients.length > 0 && (
           <div className="mb-24">
-            <Label>Trusted by</Label>
+            <div className="mb-8 text-sm text-muted">Trusted by</div>
             <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border hairline bg-ink/10 md:grid-cols-4">
               {clients.map((c) => (
                 <div key={c.name} className="grid h-28 place-items-center bg-card px-6 text-lg font-semibold text-ink/70">
@@ -37,27 +75,39 @@ export function Proof() {
           </div>
         )}
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <Reveal className="lg:col-span-4">
-            <Label>Technology</Label>
-            <h2 className="display text-[clamp(32px,3.6vw,52px)]">Modern, proven tools.</h2>
-            <p className="mt-5 max-w-sm leading-relaxed text-muted">
-              We pick the stack that fits your project and your team, not the trend of the month.
-            </p>
-          </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-8">
-            <div className="flex flex-wrap gap-2.5">
-              {stack.map((s) => (
-                <span
-                  key={s}
-                  className="rounded-full border hairline bg-card px-5 py-2.5 text-[15px] font-medium transition-colors duration-300 hover:border-brand hover:text-brand"
+        <SectionHead
+          index="03"
+          label="Technology"
+          title="Proven tools, picked for your project."
+          intro="We choose the stack that suits your product and the team who will look after it, not the trend of the month."
+        />
+
+        <Reveal>
+          <div className="mt-14 grid grid-cols-4 gap-px overflow-hidden rounded-[28px] border hairline bg-ink/10 lg:grid-cols-8">
+            {stack.map((name) => {
+              const icon = icons[name];
+              return (
+                <div
+                  key={name}
+                  className="group relative flex aspect-square flex-col items-center justify-center gap-2 bg-paper px-1 transition-colors duration-300 hover:bg-card sm:gap-3"
+                  style={{ ["--brand-hex" as string]: icon ? `#${icon.hex}` : undefined }}
                 >
-                  {s}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-        </div>
+                  {icon && (
+                    <svg
+                      viewBox="0 0 24 24"
+                      role="img"
+                      aria-label={name}
+                      className="size-6 fill-ink/55 sm:size-8 transition-all duration-300 group-hover:scale-110 group-hover:fill-[var(--brand-hex)] dark:group-hover:fill-ink"
+                    >
+                      <path d={icon.path} />
+                    </svg>
+                  )}
+                  <span className="text-center text-[10px] leading-tight text-muted sm:text-xs transition-colors group-hover:text-ink">{name}</span>
+                </div>
+              );
+            })}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

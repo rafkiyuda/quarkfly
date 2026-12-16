@@ -3,7 +3,7 @@ import { Label, Reveal } from "./ui";
 
 export function Story() {
   return (
-    <section className="relative overflow-hidden bg-brand text-white">
+    <section className="relative overflow-hidden bg-brand text-white dark:bg-[#0c2a7a]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/brand/bird-white.png"

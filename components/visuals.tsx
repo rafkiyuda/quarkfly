@@ -3,7 +3,7 @@
 export function SoftwareVisual() {
   return (
     <div className="relative h-full min-h-[300px] w-full">
-      <div className="absolute left-0 top-6 w-[86%] overflow-hidden rounded-2xl border hairline bg-white shadow-[0_30px_60px_-30px_rgba(11,13,18,0.35)]">
+      <div className="absolute left-0 top-6 w-[86%] overflow-hidden rounded-2xl border hairline bg-surface shadow-[0_30px_60px_-30px_rgba(11,13,18,0.35)]">
         <div className="flex items-center gap-1.5 border-b hairline px-4 py-3">
           <span className="size-2.5 rounded-full bg-ink/10" />
           <span className="size-2.5 rounded-full bg-ink/10" />
@@ -55,9 +55,9 @@ export function SoftwareVisual() {
           </div>
         </div>
       </div>
-      <div className="absolute bottom-0 right-0 w-[34%] max-w-[170px] rounded-[26px] bg-ink p-1.5 shadow-[0_30px_60px_-20px_rgba(11,13,18,0.45)]">
-        <div className="rounded-[21px] bg-white p-3 text-[10px]">
-          <div className="mx-auto mb-3 h-3 w-12 rounded-full bg-ink" />
+      <div className="absolute bottom-0 right-0 w-[34%] max-w-[170px] rounded-[26px] bg-night p-1.5 shadow-[0_30px_60px_-20px_rgba(11,13,18,0.45)]">
+        <div className="rounded-[21px] bg-surface p-3 text-[10px]">
+          <div className="mx-auto mb-3 h-3 w-12 rounded-full bg-night" />
           <div className="text-[12px] font-semibold">Good morning, Sinta</div>
           <div className="text-faint">Attendance</div>
           <div className="my-3 rounded-xl bg-brand p-2.5 text-white">
@@ -100,7 +100,7 @@ export function ErpVisual() {
       {nodes.map((n) => (
         <div
           key={n.l}
-          className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border hairline bg-white px-3 py-1.5 text-xs font-medium shadow-sm"
+          className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border hairline bg-surface px-3 py-1.5 text-xs font-medium shadow-sm"
           style={{ left: `${n.x}%`, top: `${n.y}%` }}
         >
           {n.l}
@@ -115,7 +115,7 @@ export function DataVisual() {
     <div className="flex h-full min-h-[220px] w-full items-center gap-3 text-xs">
       <div className="space-y-2">
         {["POS", "Sheets", "CRM"].map((s) => (
-          <div key={s} className="rounded-lg border hairline bg-white px-3 py-2 font-medium">
+          <div key={s} className="rounded-lg border hairline bg-surface px-3 py-2 font-medium">
             {s}
           </div>
         ))}
@@ -125,7 +125,7 @@ export function DataVisual() {
           <path key={y} d={`M0 ${y} C30 ${y} 30 50 60 50`} fill="none" stroke="#215bf1" strokeWidth="1.4" strokeDasharray="3 3" className="animate-flow" />
         ))}
       </svg>
-      <div className="flex-1 rounded-xl bg-ink p-3 text-white">
+      <div className="flex-1 rounded-xl bg-night p-3 text-white">
         <div className="text-white/60">Unified data</div>
         <div className="mt-2 flex h-16 items-end gap-1.5">
           {[40, 62, 48, 80, 66, 92].map((v, i) => (
@@ -147,7 +147,7 @@ export function AiVisual() {
   return (
     <div className="flex h-full min-h-[220px] w-full flex-col justify-center gap-2 text-xs">
       {rows.map((r) => (
-        <div key={r.l} className="flex items-center gap-3 rounded-xl border hairline bg-white px-3.5 py-2.5">
+        <div key={r.l} className="flex items-center gap-3 rounded-xl border hairline bg-surface px-3.5 py-2.5">
           {r.s === "done" ? (
             <span className="grid size-5 place-items-center rounded-full bg-brand text-white">
               <svg viewBox="0 0 12 12" className="size-3" aria-hidden>
@@ -168,10 +168,10 @@ export function InfraVisual() {
   return (
     <div className="flex h-full min-h-[220px] w-full flex-col justify-center gap-2.5 text-xs">
       {["api-gateway", "app-server", "database", "backup"].map((s, i) => (
-        <div key={s} className="flex items-center gap-3 rounded-xl bg-ink px-3.5 py-3 text-white/80">
+        <div key={s} className="flex items-center gap-3 rounded-xl bg-night px-3.5 py-3 text-white/80">
           <span className="flex gap-1">
             {[0, 1, 2].map((d) => (
-              <span key={d} className="h-3 w-1 rounded-sm bg-white/15" />
+              <span key={d} className="h-3 w-1 rounded-sm bg-surface/15" />
             ))}
           </span>
           <span className="font-mono">{s}</span>
@@ -192,7 +192,7 @@ export function IotVisual() {
   return (
     <div className="grid h-full w-full grid-cols-2 gap-3 md:grid-cols-4">
       {tiles.map((t) => (
-        <div key={t.l} className="rounded-2xl border hairline bg-white p-4">
+        <div key={t.l} className="rounded-2xl border hairline bg-surface p-4">
           <div className="flex items-center gap-2 text-xs text-muted">
             <span className="size-1.5 animate-pulse-dot rounded-full bg-emerald-500" />
             {t.l}

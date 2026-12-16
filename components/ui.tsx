@@ -30,14 +30,42 @@ export function Reveal({
 
 export function Label({ children, tone = "dark" }: { children: ReactNode; tone?: "dark" | "light" }) {
   return (
-    <div
-      className={`mb-6 inline-flex items-center gap-2.5 text-sm font-medium ${
-        tone === "light" ? "text-white/70" : "text-muted"
-      }`}
-    >
-      <span className={`size-1.5 rounded-full ${tone === "light" ? "bg-cyan" : "bg-brand"}`} />
-      {children}
+    <div className={`mb-8 flex items-center gap-4 text-sm font-medium ${tone === "light" ? "text-white/80" : "text-ink/70"}`}>
+      <span>{children}</span>
+      <span className="h-px max-w-24 flex-1 bg-current opacity-30" />
     </div>
+  );
+}
+
+export function SectionHead({
+  index,
+  label,
+  title,
+  intro,
+  tone = "dark",
+}: {
+  index: string;
+  label: string;
+  title: ReactNode;
+  intro?: ReactNode;
+  tone?: "dark" | "light";
+}) {
+  const light = tone === "light";
+  return (
+    <Reveal>
+      <div className={`grid gap-8 border-t pt-6 md:grid-cols-12 ${light ? "border-white/20" : "hairline"}`}>
+        <div className={`flex gap-4 text-sm md:col-span-3 ${light ? "text-white/60" : "text-muted"}`}>
+          <span className="font-mono">{index}</span>
+          <span>{label}</span>
+        </div>
+        <div className="md:col-span-9">
+          <h2 className="display max-w-4xl text-[clamp(36px,4.8vw,72px)]">{title}</h2>
+          {intro && (
+            <p className={`mt-6 max-w-xl text-lg leading-relaxed ${light ? "text-white/70" : "text-muted"}`}>{intro}</p>
+          )}
+        </div>
+      </div>
+    </Reveal>
   );
 }
 
@@ -58,9 +86,9 @@ type BtnProps = {
 
 export function Button({ href, children, variant = "ink", className = "" }: BtnProps) {
   const styles = {
-    ink: "bg-ink text-white hover:bg-ink-2",
+    ink: "bg-ink text-paper hover:bg-brand hover:text-white",
     brand: "bg-brand text-white hover:bg-brand-deep",
-    light: "bg-white text-ink hover:bg-paper",
+    light: "bg-white text-[#0b0d12] hover:bg-white/90",
     outline: "border border-ink/15 text-ink hover:border-ink/40 bg-transparent",
     "outline-light": "border border-white/25 text-white hover:border-white/60",
   }[variant];

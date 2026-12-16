@@ -121,10 +121,12 @@ export const values = [
   },
 ];
 
+// TODO: confirm this list matches the tools the team actually uses.
 export const stack = [
   "React",
   "Next.js",
   "TypeScript",
+  "Vue",
   "Flutter",
   "Kotlin",
   "Swift",
@@ -135,8 +137,8 @@ export const stack = [
   "PostgreSQL",
   "MySQL",
   "Docker",
-  "AWS",
   "Google Cloud",
+  "Firebase",
 ];
 
 export const vision =

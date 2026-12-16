@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ThemeToggle } from "./theme-toggle";
 import { nav } from "@/lib/site";
 import { Arrow } from "./ui";
 
@@ -9,12 +10,17 @@ export function Logo({ tone = "ink" }: { tone?: "ink" | "white" }) {
     <a href="#top" className="flex items-center gap-3" aria-label="Quarkfly home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/brand/bird.png" alt="" className="h-8 w-auto" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={tone === "ink" ? "/brand/wordmark-ink.png" : "/brand/wordmark-white.png"}
-        alt="Quarkfly"
-        className="h-[15px] w-auto"
-      />
+      {tone === "ink" ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/wordmark-ink.png" alt="Quarkfly" className="h-[15px] w-auto dark:hidden" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/wordmark-white.png" alt="Quarkfly" className="hidden h-[15px] w-auto dark:block" />
+        </>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src="/brand/wordmark-white.png" alt="Quarkfly" className="h-[15px] w-auto" />
+      )}
     </a>
   );
 }
@@ -45,10 +51,11 @@ export function Nav() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
           <a
             href="#contact"
-            className="group hidden h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white transition-colors hover:bg-brand sm:inline-flex"
+            className="group hidden h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-brand hover:text-white sm:inline-flex"
           >
             Start a project <Arrow className="transition-transform group-hover:translate-x-0.5" />
           </a>
