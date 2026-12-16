@@ -1,0 +1,51 @@
+import { nav, services, site } from "@/lib/site";
+
+export function Footer() {
+  return (
+    <footer className="bg-ink pt-20 text-white">
+      <div className="container-x">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/bird.png" alt="" className="h-12 w-auto" />
+            <p className="mt-6 max-w-xs text-lg leading-relaxed text-white/70">{site.tagline}</p>
+          </div>
+          <FooterCol title="Services" items={services.map((s) => ({ label: s.title, href: "#services" }))} />
+          <FooterCol title="Company" items={[...nav, { label: "Contact", href: "#contact" }]} />
+          <div className="md:col-span-2">
+            <div className="mb-4 text-sm text-white/45">Get in touch</div>
+            <a href={`mailto:${site.email}`} className="text-white/85 hover:text-white">
+              {site.email}
+            </a>
+            <p className="mt-2 text-white/55">{site.location}</p>
+          </div>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/wordmark-white.png" alt="Quarkfly" className="mt-20 w-full opacity-95" />
+        <div className="flex flex-col justify-between gap-3 border-t border-white/10 py-8 text-sm text-white/45 sm:flex-row">
+          <span>
+            © {new Date().getFullYear()} {site.name}
+          </span>
+          <span>Custom software, ERP, data and AI</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterCol({ title, items }: { title: string; items: { label: string; href: string }[] }) {
+  return (
+    <div className="md:col-span-2 md:col-start-auto">
+      <div className="mb-4 text-sm text-white/45">{title}</div>
+      <ul className="space-y-2.5">
+        {items.map((i) => (
+          <li key={i.label}>
+            <a href={i.href} className="text-white/85 transition-colors hover:text-white">
+              {i.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
