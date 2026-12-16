@@ -1,156 +1,185 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { useRef, useState } from "react";
 import { steps } from "@/lib/site";
 import { Button, Reveal } from "./ui";
 
-const DURATION = 6500;
+const mocks = [Scope, Wireframes, Board, Checks, Launch];
 
 export function Process() {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const running = inView && !paused && !reduce;
-  useEffect(() => {
-    if (!running) return;
-    const t = setTimeout(() => setActive((a) => (a + 1) % steps.length), DURATION);
-    return () => clearTimeout(t);
-  }, [active, running]);
-
   return (
-    <section ref={ref} id="process" className="relative overflow-hidden bg-night py-24 text-white md:py-32">
+    <section id="process" className="relative bg-night text-white">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"
       />
-      <div className="container-x relative">
-        <Reveal>
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <div>
-              <p className="mb-6 text-sm text-white/50">How a project runs</p>
-              <h2 className="display max-w-3xl text-[clamp(38px,5vw,72px)]">
-                You see the work at every step.
-              </h2>
-            </div>
-            <p className="max-w-sm text-lg leading-relaxed text-white/60">
-              Five stages, and each one ends with something you can open, try and sign off before we move on.
-            </p>
-          </div>
-        </Reveal>
+      <Desktop />
+      <Mobile />
+    </section>
+  );
+}
 
-        <div
-          className="mt-16 grid gap-6 lg:grid-cols-12 lg:gap-10"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          <ol className="flex gap-2 overflow-x-auto pb-2 lg:col-span-4 lg:flex-col lg:gap-0 lg:overflow-visible lg:pb-0" role="tablist">
-            {steps.map((s, i) => {
-              const on = i === active;
-              return (
-                <li key={s.title} className="shrink-0 lg:border-t lg:border-white/10 lg:last:border-b">
-                  <button
-                    role="tab"
-                    aria-selected={on}
-                    aria-controls="process-panel"
-                    onClick={() => setActive(i)}
-                    className={`group relative w-full rounded-full border px-5 py-3 text-left transition-colors lg:rounded-none lg:border-0 lg:px-0 lg:py-6 ${
-                      on ? "border-white/40 text-white" : "border-white/10 text-white/45 hover:text-white/80"
-                    }`}
-                  >
-                    <div className="flex items-baseline gap-5">
-                      <span className="hidden font-mono text-xs text-white/35 lg:inline">0{i + 1}</span>
-                      <span className="whitespace-nowrap text-base font-medium lg:text-2xl lg:font-semibold lg:tracking-tight">
+function Intro({ className = "" }: { className?: string }) {
+  return (
+    <div className={className}>
+      <p className="mb-5 text-sm text-white/50">How a project runs</p>
+      <h2 className="display text-[clamp(36px,4.2vw,64px)]">You see the work at every step.</h2>
+      <p className="mt-5 max-w-sm leading-relaxed text-white/60">
+        Five stages, and each one ends with something you can open, try and sign off before we move on.
+      </p>
+    </div>
+  );
+}
+
+// Desktop: the section pins while you scroll, and each stretch of scrolling
+// moves the story on to the next step. Clicking a step jumps there.
+function Desktop() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const fill = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const i = Math.min(steps.length - 1, Math.max(0, Math.floor(v * steps.length)));
+    setActive((a) => (a === i ? a : i));
+  });
+
+  function jump(i: number) {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const run = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + ((i + 0.5) / steps.length) * run, behavior: "smooth" });
+  }
+
+  const Mock = mocks[active];
+  return (
+    <div ref={ref} className="relative hidden lg:block" style={{ height: `${steps.length * 75 + 100}vh` }}>
+      <div className="sticky top-0 flex h-screen items-center pt-[72px]">
+        <div className="container-x grid w-full grid-cols-12 items-center gap-10">
+          <div className="col-span-4">
+            <Intro />
+            <ol className="relative mt-10">
+              <span className="absolute bottom-3 left-[11px] top-3 w-px bg-white/10" aria-hidden />
+              <motion.span
+                className="absolute left-[11px] top-3 w-px origin-top bg-gradient-to-b from-cyan via-brand to-iris"
+                style={{ height: fill, maxHeight: "calc(100% - 24px)" }}
+                aria-hidden
+              />
+              {steps.map((s, i) => {
+                const on = i === active;
+                const done = i < active;
+                return (
+                  <li key={s.title}>
+                    <button
+                      type="button"
+                      onClick={() => jump(i)}
+                      aria-current={on ? "step" : undefined}
+                      className={`relative flex w-full items-center gap-5 py-2.5 text-left transition-colors duration-300 ${
+                        on ? "text-white" : done ? "text-white/55 hover:text-white/80" : "text-white/35 hover:text-white/70"
+                      }`}
+                    >
+                      <span
+                        className={`relative z-10 grid size-6 shrink-0 place-items-center rounded-full border font-mono text-[10px] transition-all duration-300 ${
+                          on ? "scale-110 border-white bg-white text-night" : done ? "border-brand bg-brand text-white" : "border-white/25 bg-night"
+                        }`}
+                      >
+                        {i + 1}
+                      </span>
+                      <span className={`font-semibold tracking-tight transition-all duration-300 ${on ? "text-2xl" : "text-lg"}`}>
                         {s.title}
                       </span>
-                    </div>
-                    <AnimatePresence initial={false}>
-                      {on && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                          className="hidden overflow-hidden lg:block"
-                        >
-                          <p className="pl-10 pt-3 leading-relaxed text-white/60">{s.body}</p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                    {on && (
-                      <span className="absolute inset-x-0 bottom-0 hidden h-px overflow-hidden bg-white/10 lg:block">
-                        <motion.span
-                          key={`${active}-${running}`}
-                          className="block h-full origin-left bg-gradient-to-r from-cyan to-brand"
-                          initial={{ scaleX: running ? 0 : 1 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: running ? DURATION / 1000 : 0, ease: "linear" }}
-                        />
-                      </span>
-                    )}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
 
-          <div className="lg:col-span-8">
-            <p className="mb-5 leading-relaxed text-white/65 lg:hidden">{steps[active].body}</p>
-            <div
-              id="process-panel"
-              role="tabpanel"
-              className="relative h-[400px] overflow-hidden rounded-[28px] border border-white/10 bg-night-2 sm:h-[460px]"
-            >
+          <div className="col-span-8">
+            <div className="relative h-[min(560px,calc(100vh-180px))] overflow-hidden rounded-[28px] border border-white/10 bg-night-2">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0 p-5 sm:p-8"
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0 flex flex-col p-8"
                 >
-                  {[<Scope key="0" />, <Wireframes key="1" />, <Board key="2" />, <Checks key="3" />, <Launch key="4" />][active]}
+                  <div className="mb-5 flex items-start justify-between gap-6">
+                    <p className="max-w-md leading-relaxed text-white/65">{steps[active].body}</p>
+                    <span className="shrink-0 font-mono text-sm text-white/35">
+                      0{active + 1} / 0{steps.length}
+                    </span>
+                  </div>
+                  <div className="relative min-h-0 flex-1">
+                    <Mock />
+                  </div>
+                  <div className="mt-5 flex items-center justify-between">
+                    <span className="text-sm text-white/45">You get</span>
+                    <span className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#0b0d12]">
+                      {steps[active].output}
+                    </span>
+                  </div>
                 </motion.div>
               </AnimatePresence>
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between sm:bottom-8 sm:left-8 sm:right-8">
-                <span className="text-sm text-white/45">You get</span>
-                <span className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#0b0d12]">
-                  {steps[active].output}
-                </span>
-              </div>
             </div>
-            <div className="mt-8 lg:hidden">
+            <div className="mt-6 flex items-center justify-between">
+              <span className="text-sm text-white/40">Keep scrolling to follow the project</span>
               <Button href="#contact" variant="light">
                 Book a free consultation
               </Button>
             </div>
           </div>
         </div>
-        <div className="mt-14 hidden lg:block">
-          <Button href="#contact" variant="light">
-            Book a free consultation
-          </Button>
-        </div>
       </div>
-    </section>
+    </div>
+  );
+}
+
+// Phones: the steps simply follow one another down the page.
+function Mobile() {
+  return (
+    <div className="container-x relative py-24 lg:hidden">
+      <Reveal>
+        <Intro />
+      </Reveal>
+      <ol className="mt-14 space-y-14">
+        {steps.map((s, i) => {
+          const Mock = mocks[i];
+          return (
+            <li key={s.title}>
+              <Reveal>
+                <div className="flex items-center gap-4">
+                  <span className="grid size-7 place-items-center rounded-full border border-white/30 font-mono text-xs">{i + 1}</span>
+                  <h3 className="text-2xl font-semibold tracking-tight">{s.title}</h3>
+                </div>
+                <p className="mt-3 leading-relaxed text-white/60">{s.body}</p>
+                <div className="mt-5 h-[300px] overflow-hidden rounded-[22px] border border-white/10 bg-night-2 p-4">
+                  <Mock />
+                </div>
+                <div className="mt-3 text-sm text-white/45">
+                  You get: <span className="text-white">{s.output}</span>
+                </div>
+              </Reveal>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="mt-14">
+        <Button href="#contact" variant="light">
+          Book a free consultation
+        </Button>
+      </div>
+    </div>
   );
 }
 
 function Window({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="h-[calc(100%-64px)] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+    <div className="h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
@@ -199,7 +228,7 @@ function Scope() {
 
 function Wireframes() {
   return (
-    <div className="relative flex h-[calc(100%-64px)] items-center justify-center gap-4 sm:gap-6">
+    <div className="relative flex h-full items-center justify-center gap-4 sm:gap-6">
       {[0, 1, 2].map((p) => (
         <motion.div
           key={p}
@@ -292,7 +321,7 @@ function Checks() {
 
 function Launch() {
   return (
-    <div className="grid h-[calc(100%-64px)] gap-4 sm:grid-cols-5">
+    <div className="grid h-full gap-4 sm:grid-cols-5">
       <motion.div {...rise(0)} className="flex flex-col justify-between rounded-2xl bg-gradient-to-br from-brand to-iris p-6 sm:col-span-3">
         <div className="text-sm text-white/70">Release</div>
         <div>
