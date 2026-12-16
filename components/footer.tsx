@@ -1,4 +1,4 @@
-import { nav, services, site } from "@/lib/site";
+import { nav, services, site, socials } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -18,6 +18,23 @@ export function Footer() {
               {site.email}
             </a>
             <p className="mt-2 text-white/55">{site.location}</p>
+            <ul className="mt-6 space-y-2.5">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 text-white/85 transition-colors hover:text-white"
+                  >
+                    {s.label}
+                    <svg viewBox="0 0 12 12" className="size-3 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden>
+                      <path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}

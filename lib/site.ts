@@ -14,6 +14,9 @@ export const site = {
   location: "Indonesia",
 };
 
+// Add LinkedIn here once the page link is confirmed.
+export const socials = [{ label: "Instagram", href: "https://www.instagram.com/quarkfly/" }];
+
 export const nav = [
   { label: "Services", href: "#services" },
   { label: "Process", href: "#process" },
