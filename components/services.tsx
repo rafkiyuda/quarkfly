@@ -57,9 +57,9 @@ function Card({ s, wide }: { s: Service; wide: boolean }) {
       }`}
     >
       <div
-        className={`relative m-2 flex items-center justify-center rounded-[22px] bg-paper p-6 ${
+        className={`relative m-2 flex items-center justify-center overflow-hidden rounded-[22px] bg-paper p-6 ${
           s.id === "software" ? "lg:w-[58%]" : ""
-        } ${s.id === "iot" ? "" : "min-h-[240px]"}`}
+        } ${s.id === "iot" ? "" : s.id === "software" ? "min-h-[240px]" : s.id === "erp" ? "min-h-[290px]" : "min-h-[260px]"}`}
       >
         {visuals[s.id]}
       </div>
