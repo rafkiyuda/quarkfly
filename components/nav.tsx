@@ -55,7 +55,7 @@ export function Nav() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 min-[380px]:gap-2.5">
           <LangSwitch />
           <ThemeToggle />
           <a

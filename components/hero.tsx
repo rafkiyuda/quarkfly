@@ -9,29 +9,30 @@ export function Hero() {
   const capabilities = t.capabilities;
   return (
     <section id="top" className="relative pt-[72px]">
-      <div className="container-x grid items-center gap-6 pb-10 pt-10 md:pt-16 lg:grid-cols-12 lg:gap-0 lg:pb-16">
-        <div className="lg:col-span-7">
+      <div className="container-x grid items-center gap-2 pb-12 pt-2 sm:pt-6 md:pt-10 lg:grid-cols-12 lg:gap-0 lg:pb-16 lg:pt-16">
+        <div className="relative z-10 lg:col-span-7">
           <Reveal>
-            <h1 className="display text-balance text-[clamp(46px,6.4vw,96px)]">
+            <h1 className="display text-balance text-[clamp(40px,11.5vw,56px)] sm:text-[clamp(52px,6.4vw,96px)]">
               {t.title}
             </h1>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-muted md:text-xl">
+            <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-muted sm:mt-8 sm:text-lg md:text-xl">
               {t.body}
             </p>
           </Reveal>
           <Reveal delay={0.18}>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button href="#contact">{t.primary}</Button>
-              <Button href="#services" variant="outline">
+            <div className="mt-8 grid gap-3 sm:mt-10 sm:flex sm:flex-wrap">
+              <Button href="#contact" className="justify-center">{t.primary}</Button>
+              <Button href="#services" variant="outline" className="justify-center">
                 {t.secondary}
               </Button>
             </div>
-            <p className="mt-6 text-sm text-faint">{t.note}</p>
+            <p className="mt-5 text-center text-sm text-faint sm:mt-6 sm:text-left">{t.note}</p>
           </Reveal>
         </div>
-        <div className="relative h-[380px] sm:h-[460px] lg:col-span-5 lg:h-[600px]">
+        {/* On phones and tablets the bird leads the page, above the headline. */}
+        <div className="relative -mx-4 order-first h-[clamp(200px,30vh,260px)] sm:mx-0 sm:h-[340px] lg:order-none lg:col-span-5 lg:h-[600px]">
           <Orbits />
           <ParticleBird className="absolute inset-0 size-full" />
         </div>

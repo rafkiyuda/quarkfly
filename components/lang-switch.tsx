@@ -33,9 +33,9 @@ export function LangSwitch() {
         aria-expanded={open}
         aria-label={`${t.language}: ${current.name}`}
         onClick={() => setOpen((o) => !o)}
-        className="flex h-10 items-center gap-1.5 rounded-full border hairline px-3 text-[13px] font-medium text-ink transition-colors hover:border-ink/40"
+        className="flex h-10 items-center gap-1.5 rounded-full border hairline px-3 text-[13px] max-[379px]:px-2.5 font-medium text-ink transition-colors hover:border-ink/40"
       >
-        <svg viewBox="0 0 16 16" className="size-[15px] opacity-70" aria-hidden>
+        <svg viewBox="0 0 16 16" className="size-[15px] opacity-70 max-[379px]:hidden" aria-hidden>
           <circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" strokeWidth="1.2" />
           <path d="M1.8 8h12.4M8 1.7c1.8 1.8 2.6 3.9 2.6 6.3S9.8 12.5 8 14.3C6.2 12.5 5.4 10.4 5.4 8S6.2 3.5 8 1.7Z" fill="none" stroke="currentColor" strokeWidth="1.2" />
         </svg>
