@@ -203,27 +203,22 @@ const rise = (i: number) => ({
 });
 
 function Scope() {
-  const rows = [
-    ["Order and stock dashboard", "Must have", "3 wk"],
-    ["Sales app for field staff", "Must have", "4 wk"],
-    ["Invoices from orders", "Should have", "2 wk"],
-    ["Monthly reports by email", "Later", "1 wk"],
-  ];
+  const m = useT().mock.scope;
   return (
-    <Window title="scope-and-estimate.pdf">
-      <div className="mb-4 text-lg font-semibold">Scope, phase 1</div>
+    <Window title={m.file}>
+      <div className="mb-4 text-lg font-semibold">{m.title}</div>
       <div className="divide-y divide-white/10 text-sm">
-        {rows.map((r, i) => (
-          <motion.div key={r[0]} {...rise(i)} className="grid grid-cols-[1fr_auto_auto] items-center gap-4 py-3">
+        {m.rows.map((r, i) => (
+          <motion.div key={i} {...rise(i)} className="grid grid-cols-[1fr_auto_auto] items-center gap-4 py-3">
             <span className="truncate text-white/85">{r[0]}</span>
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs ${
-                r[1] === "Must have" ? "bg-brand/25 text-[#9bb8ff]" : r[1] === "Later" ? "bg-white/5 text-white/45" : "bg-cyan/15 text-cyan"
+                r[1] === "0" ? "bg-brand/25 text-[#9bb8ff]" : r[1] === "2" ? "bg-white/5 text-white/45" : "bg-cyan/15 text-cyan"
               }`}
             >
-              {r[1]}
+              {m.priorities[Number(r[1])]}
             </span>
-            <span className="w-10 text-right font-mono text-white/55">{r[2]}</span>
+            <span className="w-12 whitespace-nowrap text-right font-mono text-white/55">{r[2]}</span>
           </motion.div>
         ))}
       </div>
@@ -232,6 +227,7 @@ function Scope() {
 }
 
 function Wireframes() {
+  const m = useT().mock.note;
   return (
     <div className="relative flex h-full items-center justify-center gap-4 sm:gap-6">
       {[0, 1, 2].map((p) => (
@@ -257,31 +253,28 @@ function Wireframes() {
         {...rise(4)}
         className="absolute right-0 top-2 max-w-[210px] rounded-2xl rounded-tr-sm bg-white px-4 py-3 text-sm text-[#0b0d12] shadow-xl sm:right-4"
       >
-        <div className="mb-1 text-xs font-medium text-[#5d626d]">Your note</div>
-        Can the order button sit higher on the screen?
+        <div className="mb-1 text-xs font-medium text-[#5d626d]">{m.label}</div>
+        {m.text}
       </motion.div>
     </div>
   );
 }
 
 function Board() {
-  const cols = [
-    { name: "To do", items: ["Export to Excel", "Staff roles"] },
-    { name: "In progress", items: ["Stock alerts", "Order search"] },
-    { name: "Done", items: ["Login", "Product list", "Order form"] },
-  ];
+  const m = useT().mock.board;
+  const cols = m.cols;
   return (
-    <Window title="sprint 3 board">
+    <Window title={m.title}>
       <div className="grid grid-cols-3 gap-3">
         {cols.map((c, ci) => (
-          <div key={c.name}>
+          <div key={ci}>
             <div className="mb-3 flex items-center justify-between text-xs text-white/50">
               {c.name} <span className="font-mono">{c.items.length}</span>
             </div>
             <div className="space-y-2">
               {c.items.map((it, i) => (
                 <motion.div
-                  key={it}
+                  key={i}
                   {...rise(ci * 2 + i)}
                   className={`rounded-xl border px-3 py-2.5 text-xs sm:text-sm ${
                     ci === 2 ? "border-white/5 bg-white/[0.03] text-white/45 line-through" : ci === 1 ? "border-brand/40 bg-brand/15 text-white" : "border-white/10 bg-white/[0.05] text-white/80"
@@ -299,18 +292,13 @@ function Board() {
 }
 
 function Checks() {
-  const tests = [
-    "Orders save with the right stock count",
-    "Invoices match the order totals",
-    "Works on the warehouse tablets",
-    "Staff can only see their own branch",
-    "Handles 500 orders a day",
-  ];
+  const m = useT().mock.tests;
+  const tests = m.items;
   return (
-    <Window title="test run, release 1.0">
+    <Window title={m.title}>
       <div className="space-y-2.5">
         {tests.map((t, i) => (
-          <motion.div key={t} {...rise(i)} className="flex items-center gap-3 text-sm">
+          <motion.div key={i} {...rise(i)} className="flex items-center gap-3 text-sm">
             <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#1f9d6b]/25 text-[#5fd3a2]">
               <svg viewBox="0 0 12 12" className="size-3" aria-hidden>
                 <path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -325,24 +313,25 @@ function Checks() {
 }
 
 function Launch() {
+  const m = useT().mock.launch;
   return (
     <div className="grid h-full gap-4 sm:grid-cols-5">
       <motion.div {...rise(0)} className="flex flex-col justify-between rounded-2xl bg-gradient-to-br from-brand to-iris p-6 sm:col-span-3">
-        <div className="text-sm text-white/70">Release</div>
+        <div className="text-sm text-white/70">{m.release}</div>
         <div>
           <div className="display text-5xl sm:text-6xl">v1.0</div>
-          <div className="mt-2 text-white/80">Live for every branch</div>
+          <div className="mt-2 text-white/80">{m.live}</div>
         </div>
       </motion.div>
       <div className="hidden flex-col gap-4 sm:col-span-2 sm:flex">
         <motion.div {...rise(1)} className="flex-1 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-          <div className="text-sm text-white/45">Team trained</div>
-          <div className="mt-2 text-3xl font-semibold">24 staff</div>
+          <div className="text-sm text-white/45">{m.trained}</div>
+          <div className="mt-2 text-3xl font-semibold">{m.staff}</div>
         </motion.div>
         <motion.div {...rise(2)} className="flex-1 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-          <div className="text-sm text-white/45">Request from your team</div>
-          <div className="mt-2 text-sm leading-relaxed text-white/80">Add a weekly stock report</div>
-          <div className="mt-2 text-xs text-cyan">Planned for next update</div>
+          <div className="text-sm text-white/45">{m.request}</div>
+          <div className="mt-2 text-sm leading-relaxed text-white/80">{m.requestText}</div>
+          <div className="mt-2 text-xs text-cyan">{m.planned}</div>
         </motion.div>
       </div>
     </div>

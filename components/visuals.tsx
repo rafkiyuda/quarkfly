@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useT } from "@/lib/i18n";
 
 // Small product screens for each service card. Names and figures are samples.
 
@@ -38,6 +39,7 @@ function Screen({ title, children, className = "" }: { title: string; children: 
 
 
 export function SoftwareVisual() {
+  const m = useT().mock.software;
   return (
     <div className="relative h-full min-h-[300px] w-full">
       <div className="absolute left-0 top-6 w-[86%] overflow-hidden rounded-2xl border hairline bg-surface shadow-[0_30px_60px_-30px_rgba(11,13,18,0.35)]">
@@ -50,28 +52,24 @@ export function SoftwareVisual() {
         <div className="grid grid-cols-[110px_1fr] text-[11px]">
           <div className="space-y-2.5 border-r hairline bg-paper/60 p-4 text-muted">
             <div className="mb-4 flex items-center gap-2 font-semibold text-ink">
-              <span className="size-3.5 rounded bg-brand" /> Operations
+              <span className="size-3.5 rounded bg-brand" /> {m.app}
             </div>
-            <div className="font-medium text-ink">Overview</div>
-            <div>Orders</div>
-            <div>Inventory</div>
-            <div>Customers</div>
-            <div>Reports</div>
+            {m.menu.map((x, i) => (
+              <div key={x} className={i === 0 ? "font-medium text-ink" : ""}>
+                {x}
+              </div>
+            ))}
           </div>
           <div className="p-5">
             <div className="flex items-baseline justify-between">
-              <span className="text-[13px] font-semibold">This week</span>
-              <span className="text-faint">Last 7 days</span>
+              <span className="text-[13px] font-semibold">{m.week}</span>
+              <span className="text-faint">{m.range}</span>
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2.5">
-              {[
-                ["Revenue", "48.2M", "+12%"],
-                ["Orders", "326", "+8%"],
-                ["Low stock", "9 items", ""],
-              ].map(([k, v, d]) => (
-                <div key={k} className="rounded-lg border hairline p-2.5">
-                  <div className="text-faint">{k}</div>
-                  <div className="mt-0.5 text-[15px] font-semibold tracking-tight">{v}</div>
+              {m.kpis.map(([k, v, d]) => (
+                <div key={k} className="min-w-0 overflow-hidden rounded-lg border hairline p-2.5">
+                  <div className="text-[10px] leading-tight text-faint">{k}</div>
+                  <div className="mt-0.5 whitespace-nowrap text-[14px] font-semibold tracking-tight">{v}</div>
                   {d && <div className="text-[10px] font-medium text-emerald-600">{d}</div>}
                 </div>
               ))}
@@ -95,17 +93,13 @@ export function SoftwareVisual() {
       <div className="absolute bottom-0 right-0 w-[34%] max-w-[170px] rounded-[26px] bg-night p-1.5 shadow-[0_30px_60px_-20px_rgba(11,13,18,0.45)]">
         <div className="rounded-[21px] bg-surface p-3 text-[10px]">
           <div className="mx-auto mb-3 h-3 w-12 rounded-full bg-night" />
-          <div className="text-[12px] font-semibold">Good morning, Sinta</div>
-          <div className="text-faint">Attendance</div>
+          <div className="text-[12px] font-semibold">{m.hello}</div>
+          <div className="text-faint">{m.attendance}</div>
           <div className="my-3 rounded-xl bg-brand p-2.5 text-white">
-            <div className="opacity-75">Checked in</div>
+            <div className="opacity-75">{m.checkedIn}</div>
             <div className="text-[15px] font-semibold">08:02</div>
           </div>
-          {[
-            ["Overtime", "3 h"],
-            ["Leave left", "7 days"],
-            ["Payslip", "View"],
-          ].map(([a, b]) => (
+          {m.rows.map(([a, b]) => (
             <div key={a} className="flex justify-between border-b hairline py-1.5 last:border-0">
               <span className="text-muted">{a}</span>
               <span className="font-semibold">{b}</span>
@@ -118,36 +112,36 @@ export function SoftwareVisual() {
 }
 
 export function ErpVisual() {
-  const stages = ["Confirmed", "Picked", "Invoiced", "Shipped"];
+  const m = useT().mock.erp;
+  const stages = m.stages;
   const [ref, t] = useTick(stages.length, 1600);
-  const lines = [
-    ["Rice 5 kg", "120", "In stock", "Rp 8.4M"],
-    ["Cooking oil 2 L", "80", "In stock", "Rp 2.9M"],
-    ["Sugar 1 kg", "60", "Low", "Rp 1.1M"],
-  ];
+  // The last line is the one running low on stock.
+  const lines = m.lines.map((l, i) => ({ name: l[0], qty: l[1], amount: l[2], low: i === m.lines.length - 1 }));
   return (
     <div ref={ref} className="absolute inset-0">
-      <Screen title="Sales order SO-0412" className="left-5 right-[-3%] top-5">
+      <Screen title={m.title} className="left-5 right-[-3%] top-5">
         <div className="flex items-center justify-between px-4 pt-3.5">
           <div>
             <div className="text-[13px] font-semibold">Toko Sumber Rejeki</div>
-            <div className="text-faint">Delivery to Bandung branch</div>
+            <div className="text-faint">{m.delivery}</div>
           </div>
         </div>
         <div className="mt-2 border-t hairline px-4 py-1">
-          {lines.map((l) => (
-            <div key={l[0]} className="grid grid-cols-[1.6fr_.6fr_.9fr_1fr] items-center border-b hairline py-2 last:border-0">
-              <span className="truncate">{l[0]}</span>
-              <span className="text-muted">{l[1]}</span>
-              <span className={l[2] === "Low" ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400"}>{l[2]}</span>
-              <span className="text-right font-medium">{l[3]}</span>
+          {lines.map((l, i) => (
+            <div key={i} className="grid grid-cols-[1.6fr_.6fr_.9fr_1fr] items-center border-b hairline py-2 last:border-0">
+              <span className="truncate">{l.name}</span>
+              <span className="text-muted">{l.qty}</span>
+              <span className={l.low ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400"}>
+                {l.low ? m.low : m.inStock}
+              </span>
+              <span className="text-right font-medium">{l.amount}</span>
             </div>
           ))}
         </div>
         <div className="flex items-center gap-1.5 border-t hairline bg-paper/50 px-4 py-3">
           {stages.map((st, i) => (
             <span
-              key={st}
+              key={i}
               className={`rounded-full px-2 py-1 text-[10px] transition-colors duration-500 ${
                 i <= t ? "bg-brand text-white" : "bg-ink/5 text-faint"
               }`}
@@ -164,10 +158,10 @@ export function ErpVisual() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.35 }}
-            className="absolute right-3 top-14 flex items-center gap-2 rounded-lg bg-night px-3 py-2 text-[10px] text-white shadow-lg"
+            className="absolute right-3 top-2.5 flex items-center gap-2 rounded-lg bg-night px-3 py-2 text-[10px] text-white shadow-lg"
           >
             <span className="size-1.5 rounded-full bg-emerald-400" />
-            Invoice sent to Finance, stock updated
+            {m.toast}
           </motion.div>
         )}
       </AnimatePresence>
@@ -176,6 +170,7 @@ export function ErpVisual() {
 }
 
 export function DataVisual() {
+  const m = useT().mock.data;
   const [ref, t] = useTick(6, 1300);
   const weeks = [
     [34, 18, 12],
@@ -189,12 +184,12 @@ export function DataVisual() {
   const colors = ["bg-brand", "bg-cyan", "bg-iris/70"];
   return (
     <div ref={ref} className="absolute inset-0">
-      <Screen title="Sales by channel" className="left-5 right-[-4%] top-5 bottom-[-12%]">
+      <Screen title={m.title} className="left-5 right-[-4%] top-5 bottom-[-12%]">
         <div className="px-4 pt-3.5">
-          <div className="text-faint">Last 6 weeks</div>
-          <div className="text-[18px] font-semibold tracking-tight">Rp 1.28B</div>
+          <div className="text-faint">{m.range}</div>
+          <div className="text-[18px] font-semibold tracking-tight">{m.total}</div>
           <div className="mt-1 flex gap-3 text-[10px] text-muted">
-            {["Store", "Online", "Marketplace"].map((x, i) => (
+            {m.channels.map((x, i) => (
               <span key={x} className="flex items-center gap-1">
                 <span className={`size-2 rounded-sm ${colors[i]}`} /> {x}
               </span>
@@ -214,22 +209,18 @@ export function DataVisual() {
             animate={{ left: `${Math.min(80, Math.max(16, ((t + 0.5) / weeks.length) * 100))}%` }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            Wk {t + 1}: Rp {(weeks[t][0] + weeks[t][1] + weeks[t][2]) * 3}M
+            {m.tip.replace("{n}", String(t + 1)).replace("{v}", String((weeks[t][0] + weeks[t][1] + weeks[t][2]) * 3))}
           </motion.div>
         </div>
-        <div className="px-4 py-2.5 text-[10px] text-faint">Synced from POS, spreadsheets and CRM</div>
+        <div className="px-4 py-2.5 text-[10px] text-faint">{m.synced}</div>
       </Screen>
     </div>
   );
 }
 
 export function AiVisual() {
-  const fields = [
-    ["Supplier", "CV Maju Bersama"],
-    ["Invoice no.", "INV/2026/0381"],
-    ["Due date", "30 Dec 2026"],
-    ["Total", "Rp 14,750,000"],
-  ];
+  const m = useT().mock.ai;
+  const fields = m.fields;
   const [ref, t] = useTick(fields.length + 2, 900);
   return (
     <div ref={ref} className="absolute inset-0">
@@ -248,10 +239,10 @@ export function AiVisual() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         />
       </div>
-      <Screen title="Read from invoice" className="bottom-[-10%] left-[44%] right-[-10%] top-10">
+      <Screen title={m.title} className="bottom-[-10%] left-[44%] right-[-10%] top-10">
         <div className="space-y-2 p-3">
           {fields.map(([k, v], i) => (
-            <div key={k} className="rounded-md border hairline px-2.5 py-1.5">
+            <div key={i} className="rounded-md border hairline px-2.5 py-1.5">
               <div className="text-[9px] text-faint">{k}</div>
               <div className={`h-4 font-medium transition-opacity duration-300 ${i < t ? "opacity-100" : "opacity-0"}`}>{v}</div>
             </div>
@@ -263,27 +254,23 @@ export function AiVisual() {
 }
 
 export function InfraVisual() {
-  const log = [
-    ["text-muted", "$ deploy production"],
-    ["text-emerald-600 dark:text-emerald-400", "✓ build finished in 42s"],
-    ["text-emerald-600 dark:text-emerald-400", "✓ 128 tests passed"],
-    ["text-emerald-600 dark:text-emerald-400", "✓ database backed up"],
-    ["text-brand dark:text-cyan", "→ rolling out to 3 servers"],
-    ["text-emerald-600 dark:text-emerald-400", "✓ live, no downtime"],
-  ];
+  const m = useT().mock.infra;
+  const ok = "text-emerald-600 dark:text-emerald-400";
+  const tones = ["text-muted", ok, ok, ok, "text-brand dark:text-cyan", ok];
+  const log = m.log.map((l, i) => [tones[i] ?? ok, l]);
   const [ref, t] = useTick(log.length + 2, 700);
   return (
     <div ref={ref} className="absolute inset-0">
       <Screen title="deploy · main" className="bottom-[-8%] left-5 right-5 top-5">
         <div className="space-y-1.5 p-4 font-mono text-[10.5px]">
           {log.map(([c, l], i) => (
-            <div key={l} className={`${c} transition-opacity duration-200 ${i <= t ? "opacity-100" : "opacity-0"}`}>
+            <div key={i} className={`${c} transition-opacity duration-200 ${i <= t ? "opacity-100" : "opacity-0"}`}>
               {l}
             </div>
           ))}
         </div>
         <div className="mx-4 flex items-center justify-between border-t hairline pt-2.5 text-[10px] text-faint">
-          <span>Uptime, 30 days</span>
+          <span>{m.uptime}</span>
           <span className="font-medium text-ink">99.98%</span>
         </div>
         <div className="mx-4 mt-1.5 flex gap-[2px]">
@@ -297,13 +284,14 @@ export function InfraVisual() {
 }
 
 export function IotVisual() {
+  const m = useT().mock.iot;
   const [ref, t] = useTick(4, 1800);
   const sensors = [
-    { x: 12, y: 36, l: "Cold room A", v: t === 2 ? "6.1°C" : "3.8°C", warn: t === 2 },
-    { x: 44, y: 36, l: "Line 2", v: "1,240/h" },
-    { x: 72, y: 36, l: "Gate 3", v: t === 3 ? "Open" : "Closed" },
-    { x: 12, y: 74, l: "Humidity", v: "58%" },
-    { x: 58, y: 74, l: "Forklift 4", v: "Bay 7" },
+    { x: 12, y: 36, l: m.cold, v: t === 2 ? "6.1°C" : "3.8°C", warn: t === 2 },
+    { x: 44, y: 36, l: m.line, v: m.rate },
+    { x: 72, y: 36, l: m.gate, v: t === 3 ? m.open : m.closed },
+    { x: 12, y: 74, l: m.humidity, v: "58%" },
+    { x: 58, y: 74, l: m.forklift, v: m.bay },
   ];
   return (
     <div ref={ref} className="grid w-full gap-3 md:grid-cols-[1.6fr_1fr]">
@@ -318,9 +306,9 @@ export function IotVisual() {
             <rect x="6" y="12" width="22" height="18" />
           </g>
         </svg>
-        <div className="absolute left-3 top-1.5 text-[10px] text-faint">Warehouse, Cikarang</div>
+        <div className="absolute left-3 top-1.5 text-[10px] text-faint">{m.site}</div>
         {sensors.map((s) => (
-          <div key={s.l} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
+          <div key={s.x * 100 + s.y} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
             <span className={`relative block size-2.5 rounded-full ${s.warn ? "bg-amber-500" : "bg-emerald-500"}`}>
               <span className={`absolute inset-0 animate-ping rounded-full ${s.warn ? "bg-amber-500" : "bg-emerald-500"} opacity-40`} />
             </span>
@@ -339,16 +327,12 @@ export function IotVisual() {
             exit={{ opacity: 0 }}
             className={`rounded-xl px-3.5 py-3 ${t === 2 ? "bg-amber-500/15 text-amber-800 dark:text-amber-300" : "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"}`}
           >
-            <div className="font-semibold">{t === 2 ? "Cold room A above 5°C" : "All sensors normal"}</div>
-            <div className="mt-0.5 opacity-80">{t === 2 ? "Alert sent to the shift lead" : "48 devices reporting"}</div>
+            <div className="font-semibold">{t === 2 ? m.warnTitle : m.okTitle}</div>
+            <div className="mt-0.5 opacity-80">{t === 2 ? m.warnBody : m.okBody}</div>
           </motion.div>
         </AnimatePresence>
-        {[
-          ["Today's output", "9,860 units"],
-          ["Energy use", "412 kWh"],
-          ["Doors opened", "37 times"],
-        ].map(([k, v]) => (
-          <div key={k} className="flex items-center justify-between rounded-xl border hairline bg-surface px-3.5 py-2.5">
+        {m.stats.map(([k, v], i) => (
+          <div key={i} className="flex items-center justify-between rounded-xl border hairline bg-surface px-3.5 py-2.5">
             <span className="text-muted">{k}</span>
             <span className="font-semibold">{v}</span>
           </div>
