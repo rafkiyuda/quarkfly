@@ -41,16 +41,17 @@ function Screen({ title, children, className = "" }: { title: string; children: 
 export function SoftwareVisual() {
   const m = useT().mock.software;
   return (
-    <div className="relative h-full min-h-[300px] w-full">
-      <div className="absolute left-0 top-6 w-[86%] overflow-hidden rounded-2xl border hairline bg-surface shadow-[0_30px_60px_-30px_rgba(11,13,18,0.35)]">
+    <div className="relative h-full min-h-[250px] w-full sm:min-h-[300px]">
+      {/* On phones the card is too narrow for both screens, so it shows the dashboard alone. */}
+      <div className="absolute left-0 top-3 w-full overflow-hidden sm:top-6 sm:w-[86%] rounded-2xl border hairline bg-surface shadow-[0_30px_60px_-30px_rgba(11,13,18,0.35)]">
         <div className="flex items-center gap-1.5 border-b hairline px-4 py-3">
           <span className="size-2.5 rounded-full bg-ink/10" />
           <span className="size-2.5 rounded-full bg-ink/10" />
           <span className="size-2.5 rounded-full bg-ink/10" />
-          <span className="ml-4 h-5 w-48 rounded-md bg-paper" />
+          <span className="ml-4 h-5 w-32 rounded-md bg-paper sm:w-48" />
         </div>
-        <div className="grid grid-cols-[110px_1fr] text-[11px]">
-          <div className="space-y-2.5 border-r hairline bg-paper/60 p-4 text-muted">
+        <div className="grid text-[11px] sm:grid-cols-[110px_1fr]">
+          <div className="hidden space-y-2.5 border-r hairline bg-paper/60 p-4 text-muted sm:block">
             <div className="mb-4 flex items-center gap-2 font-semibold text-ink">
               <span className="size-3.5 rounded bg-brand" /> {m.app}
             </div>
@@ -60,12 +61,12 @@ export function SoftwareVisual() {
               </div>
             ))}
           </div>
-          <div className="p-5">
-            <div className="flex items-baseline justify-between">
+          <div className="p-4 sm:p-5">
+            <div className="flex items-baseline justify-between gap-2">
               <span className="text-[13px] font-semibold">{m.week}</span>
-              <span className="text-faint">{m.range}</span>
+              <span className="truncate text-faint">{m.range}</span>
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-2.5">
+            <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-2.5">
               {m.kpis.map(([k, v, d]) => (
                 <div key={k} className="min-w-0 overflow-hidden rounded-lg border hairline p-2.5">
                   <div className="text-[10px] leading-tight text-faint">{k}</div>
@@ -90,7 +91,7 @@ export function SoftwareVisual() {
           </div>
         </div>
       </div>
-      <div className="absolute bottom-0 right-0 w-[34%] max-w-[170px] rounded-[26px] bg-night p-1.5 shadow-[0_30px_60px_-20px_rgba(11,13,18,0.45)]">
+      <div className="absolute bottom-0 right-0 hidden w-[34%] max-w-[170px] rounded-[26px] sm:block bg-night p-1.5 shadow-[0_30px_60px_-20px_rgba(11,13,18,0.45)]">
         <div className="rounded-[21px] bg-surface p-3 text-[10px]">
           <div className="mx-auto mb-3 h-3 w-12 rounded-full bg-night" />
           <div className="text-[12px] font-semibold">{m.hello}</div>
@@ -295,7 +296,8 @@ export function IotVisual() {
   ];
   return (
     <div ref={ref} className="grid w-full gap-3 md:grid-cols-[1.6fr_1fr]">
-      <div className="relative h-[220px] overflow-hidden rounded-2xl border hairline bg-surface">
+      <div className="overflow-hidden rounded-2xl border hairline bg-surface">
+      <div className="relative h-[150px] sm:h-[220px] md:h-[150px] lg:h-[220px]">
         <svg viewBox="0 0 100 60" preserveAspectRatio="none" className="absolute inset-0 size-full text-ink" aria-hidden>
           <g fill="none" stroke="currentColor" strokeOpacity="0.14" strokeWidth="0.3">
             <rect x="4" y="9" width="92" height="48" rx="1" />
@@ -306,17 +308,28 @@ export function IotVisual() {
             <rect x="6" y="12" width="22" height="18" />
           </g>
         </svg>
-        <div className="absolute left-3 top-1.5 text-[10px] text-faint">{m.site}</div>
+        <div className="absolute left-3 top-1 text-[10px] text-faint sm:top-1.5 md:top-1 lg:top-1.5">{m.site}</div>
         {sensors.map((s) => (
           <div key={s.x * 100 + s.y} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${s.x}%`, top: `${s.y}%` }}>
             <span className={`relative block size-2.5 rounded-full ${s.warn ? "bg-amber-500" : "bg-emerald-500"}`}>
               <span className={`absolute inset-0 animate-ping rounded-full ${s.warn ? "bg-amber-500" : "bg-emerald-500"} opacity-40`} />
             </span>
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md border hairline bg-paper/90 px-2 py-1 text-[10px] backdrop-blur">
+            <div className="absolute left-4 top-1/2 hidden -translate-y-1/2 whitespace-nowrap rounded-md border hairline bg-paper/90 px-2 py-1 text-[10px] backdrop-blur sm:block md:hidden lg:block">
               <span className="text-muted">{s.l}</span> <span className="font-semibold">{s.v}</span>
             </div>
           </div>
         ))}
+      </div>
+      {/* Where the map is narrow (phones, and tablets with the side column), the labels sit in a list under it. */}
+      <div className="border-t hairline px-3 py-1 text-[11px] sm:hidden md:block lg:hidden">
+        {sensors.map((s) => (
+          <div key={s.x * 100 + s.y} className="flex items-center gap-2 border-b hairline py-1.5 last:border-0">
+            <span className={`size-1.5 shrink-0 rounded-full ${s.warn ? "bg-amber-500" : "bg-emerald-500"}`} />
+            <span className="min-w-0 flex-1 truncate text-muted">{s.l}</span>
+            <span className="whitespace-nowrap font-semibold">{s.v}</span>
+          </div>
+        ))}
+      </div>
       </div>
       <div className="flex flex-col gap-2 text-[11px]">
         <AnimatePresence mode="wait">
